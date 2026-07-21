@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Potencial Infinito: Nutrición, Estimulación y Familia</title>
+  <style>
+    /* VARIABLES DE COLOR Y ESTILOS GLOBALES */
+    :root {
+      --bg-color: #f7fafc;
+      --text-color: #2d3748;
+      --primary: #4a90e2;
+      --secondary: #ff7e5f;
+      --accent: #f6d365;
+      --green: #48bb78;
+      --purple: #9f7aea;
+      --white: #ffffff;
+      --card-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO Y HERO SECTION */
+    header {
+      background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      color: #1a365d;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      color: #2c5282;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* ANIMACIONES CSS */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* SECCIONES PRINCIPALES */
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      position: relative;
+      color: #2b6cb0;
+    }
+
+    .section-title::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: var(--secondary);
+      display: block;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    /* TARJETAS DE CONTENIDO */
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+
+    .card-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .card p, .card ul {
+      color: #4a5568;
+      font-size: 1rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card ul li {
+      margin-bottom: 10px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    /* ILUSTRACIONES VECTORIALES SVG */
+    .svg-illustration {
+      width: 100%;
+      height: 120px;
+    }
+
+    /* SECCIÓN DE DEPORTISTAS */
+    .athlete-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+      border-left: 5px solid var(--primary);
+    }
+
+    .athlete-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* SECCIÓN DE LIBROS RECOMENDADOS */
+    .books-container {
+      background: #edf2f7;
+      padding: 40px;
+      border-radius: 30px;
+      margin-bottom: 60px;
+    }
+
+    .book-item {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+    }
+
+    .book-badge {
+      background: var(--purple);
+      color: var(--white);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background: #1a202c;
+      color: var(--white);
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <h1>Cultivando el Potencial Humano</h1>
+    <p>El camino hacia un desarrollo integral comienza desde el vientre materno a través de la nutrición, la estimulación y el amor familiar.</p>
+  </header>
+
+  <div class="container">
+
+    <!-- SECCIÓN 1: DESDE ANTES DE NACER Y PRIMEROS AÑOS -->
+    <h2 class="section-title">El Origen del Desarrollo</h2>
+    <div class="grid">
+      
+      <!-- Nutrición Prenatal -->
+      <div class="card">
+        <div class="card-icon" style="background: #feebc8;">
+          <svg class="svg-illustration" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="30" fill="#fbd38d" />
+            <path d="M50 30 C35 30 25 45 25 60 C25 70 35 75 50 75 C65 75 75 70 75 60 C75 45 65 30 50 30 Z" fill="#ed8936"/>
+          </svg>
+        </div>
+        <h3 style="color: #dd6b20;">Nutrición Prenatal</h3>
+        <p>Una alimentación rica en nutrientes clave durante el embarazo sienta las bases biológicas del cerebro:</p>
+        <br>
+        <ul>
+          <li><strong>Ácido Fólico:</strong> Esencial para la formación del tubo neural.</li>
+          <li><strong>DHA y Omega 3:</strong> Construyen la estructura de las membranas neuronales.</li>
+          <li><strong>Hierro y Yodo:</strong> Previenen retrasos en el desarrollo cognitivo.</li>
+        </ul>
+      </div>
+
+      <!-- Estimulación Temprana -->
+      <div class="card">
+        <div class="card-icon" style="background: #ebf8ff;">
+          <svg class="svg-illustration" viewBox="0 0 100 100">
+            <path d="M30 50 Q50 20 70 50 T10 50" fill="none" stroke="#3182ce" stroke-width="5"/>
+            <circle cx="50" cy="50" r="15" fill="#63b3ed"/>
+          </svg>
+        </div>
+        <h3 style="color: #3182ce;">Estimulación Prenatal</h3>
+        <p>El feto percibe estímulos desde el segundo trimestre. La conexión inicia antes del parto:</p>
+        <br>
+        <ul>
+          <li><strong>Voz Materna y Paterna:</strong> Genera calma y fortalece la memoria auditiva.</li>
+          <li><strong>Música Suave:</strong> Estimula la plasticidad cerebral y las conexiones neuronales.</li>
+          <li><strong>Tacto y Masaje:</strong> Promueve la liberación de oxitocina en la madre y el bebé.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- SECCIÓN 2: ROL FAMILIAR Y AUTOESTIMA -->
+    <h2 class="section-title">El Entorno Familiar y la Autoestima</h2>
+    <div class="grid">
+      
+      <div class="card">
+        <div class="card-icon" style="background: #fed7e2;">
+          <svg class="svg-illustration" viewBox="0 0 100 100">
+            <path d="M50 80 C20 50 20 30 40 20 C50 25 50 25 50 25 C50 25 50 25 60 20 C80 30 80 50 50 80 Z" fill="#e53e3e"/>
+          </svg>
+        </div>
+        <h3 style="color: #9b2c2c;">Afecto y Vínculo Seguro</h3>
+        <p>Un ambiente de apego seguro permite que el niño explore el mundo sin miedo al fracaso, construyendo una autoestima sólida que perdura toda la vida.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: #e6fffa;">
+          <svg class="svg-illustration" viewBox="0 0 100 100">
+            <circle cx="35" cy="40" r="12" fill="#319795"/>
+            <circle cx="65" cy="40" r="12" fill="#319795"/>
+            <path d="M 30 70 Q 50 90 70 70" stroke="#2c7a7b" stroke-width="5" fill="none"/>
+          </svg>
+        </div>
+        <h3 style="color: #2c7a7b;">Relaciones Saludables</h3>
+        <p>La familia es el primer modelo de interacción. Enseñar la resolución pacífica de conflictos, la empatía y los límites respetuosos forma ciudadanos emocionalmente sanos.</p>
+      </div>
+
+    </div>
+
+    <!-- SECCIÓN 3: EJEMPLOS DE DEPORTISTAS MUNDIALES -->
+    <h2 class="section-title">Casos de Éxito: El Apoyo Familiar en el Deporte</h2>
+    <p style="text-align: center; margin-bottom: 30px; color: #4a5568;">
+      Los grandes atletas no solo se forman con talento, sino con el acompañamiento emocional y nutricional de sus familias desde la infancia.
+    </p>
+
+    <div class="grid">
+      
+      <!-- Lionel Messi -->
+      <div class="card athlete-card">
+        <span class="athlete-tag">Fútbol • Argentina</span>
+        <h3>Lionel Messi</h3>
+        <p><strong>El rol familiar:</strong> Su familia no solo detectó a tiempo sus problemas de crecimiento, sino que lo acompañó incondicionalmente en su tratamiento médico y mudanza. El apoyo constante de sus padres y su abuela Celia fue la base emocional que sostuvo su confianza ante la adversidad.</p>
+      </div>
+
+      <!-- Serena y Venus Williams -->
+      <div class="card athlete-card">
+        <span class="athlete-tag">Tenis • EE. UU.</span>
+        <h3>Serena y Venus Williams</h3>
+        <p><strong>El rol familiar:</strong> Su padre, Richard Williams, trazó un plan de entrenamiento y estimulación desde antes de que nacieran. Combinó una preparación mental fuerte orientada a la autoestima con la protección del entorno familiar para evitar el cansancio temprano.</p>
+      </div>
+
+      <!-- Michael Phelps -->
+      <div class="card athlete-card">
+        <span class="athlete-tag">Natación • EE. UU.</span>
+        <h3>Michael Phelps</h3>
+        <p><strong>El rol familiar:</strong> Diagnosticado con TDAH en la infancia, su madre, Debbie Phelps, utilizó la natación y una disciplina estructurada en casa para canalizar su energía, reforzando siempre sus logros para construir una mentalidad invencible.</p>
+      </div>
+
+    </div>
+
+    <!-- SECCIÓN 4: LIBROS RECOMENDADOS -->
+    <h2 class="section-title">Lecturas Recomendadas y Fuentes</h2>
+    <div class="books-container">
+      
+      <div class="book-item">
+        <div class="book-badge">1</div>
+        <div>
+          <h4 style="color: #2d3748; font-size: 1.1rem;">"La vida secreta del niño antes de nacer"</h4>
+          <p style="color: #718096; font-size: 0.9rem;"><strong>Dr. Thomas Verny:</strong> Obra pionera sobre cómo la nutrición, las emociones maternas y los estímulos del entorno influyen en la personalidad y salud del bebé.</p>
+        </div>
+      </div>
+
+      <div class="book-item">
+        <div class="book-badge">2</div>
+        <div>
+          <h4 style="color: #2d3748; font-size: 1.1rem;">"El cerebro del niño explicado a los padres"</h4>
+          <p style="color: #718096; font-size: 0.9rem;"><strong>Álvaro Bilbao:</strong> Una guía práctica para apoyar el desarrollo cerebral, la autoestima y la inteligencia emocional desde la infancia temprana.</p>
+        </div>
+      </div>
+
+      <div class="book-item">
+        <div class="book-badge">3</div>
+        <div>
+          <h4 style="color: #2d3748; font-size: 1.1rem;">"Bésame mucho: Cómo criar a tus hijos con amor"</h4>
+          <p style="color: #718096; font-size: 0.9rem;"><strong>Carlos González:</strong> Defiende la importancia del afecto, el contacto físico y el respeto a las necesidades emocionales del niño para crear vínculos familiares fuertes.</p>
+        </div>
+      </div>
+
+      <div class="book-item">
+        <div class="book-badge">4</div>
+        <div>
+          <h4 style="color: #2d3748; font-size: 1.1rem;">"Educación Prenatal y Pedagogía Prenatal"</h4>
+          <p style="color: #718096; font-size: 0.9rem;"><strong>Agustín de la Herrán y varios autores:</strong> Investigación académica sobre la trascendencia pedagógica de la etapa prenatal en el desarrollo integral.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>© Informar para Educar — Promoviendo la salud, nutrición y amor familiar desde el inicio de la vida.</p>
+  </footer>
+
+  <!-- JAVASCRIPT PARA INTERACTIVIDAD -->
+  <script>
+    // Animación simple de entrada al hacer scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card, .book-item');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'all 0.6s ease-out';
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>
